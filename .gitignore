@@ -1,0 +1,16 @@
+# OS
+.DS_Store
+
+# Build artifact (.skill = zip of this folder)
+*.skill
+
+# Python scratch
+__pycache__/
+*.pyc
+
+# Runtime output of the skill itself
+handoff.md
+.handoffs/
+
+# Eval workspace (kept out of the published skill)
+*-workspace/

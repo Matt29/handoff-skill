@@ -1,0 +1,26 @@
+{
+  "skill_name": "handoff",
+  "evals": [
+    {
+      "id": 1,
+      "name": "session-degradee-avec-impasses",
+      "prompt": "On bosse depuis un moment sur un bug de connexion dans mon app Next.js. J'ai un fichier src/lib/session.ts qui gère les cookies de session. On a essayé trois choses qui n'ont pas marché : (1) passer le cookie en SameSite=None mais ça cassait en local sur http, (2) augmenter la durée d'expiration, ça n'a rien changé, (3) on a soupçonné un problème de CORS et perdu une heure dessus avant de réaliser que le front et l'API sont sur le même domaine. En fait on vient juste de découvrir que le middleware src/middleware.ts ne propage pas le cookie sur les routes /api. Là je dois fermer mon laptop. Génère-moi un handoff pour reprendre demain.",
+      "expected_output": "Un fichier handoff.md à la racine, 5 sections en français. Section 4 doit lister les 3 impasses (SameSite=None, expiration, fausse piste CORS) avec le pourquoi de chaque. Section 5 doit pointer vers le middleware qui ne propage pas le cookie. Affiche le prompt de reprise à la fin.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "session-propre-courte",
+      "prompt": "/handoff — on vient juste d'ajouter une fonction utilitaire formatDate() dans utils/date.ts avec son test unitaire qui passe. Rien de compliqué, tout marche du premier coup. Je voudrais juste laisser une trace avant de passer à autre chose.",
+      "expected_output": "Un handoff.md honnête. La section 4 « Ce qui a échoué » ne doit PAS inventer de faux échecs — elle doit reconnaître qu'aucune impasse n'a été rencontrée. Section 2 marque le test comme vérifié (passe).",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "dossier-sans-git",
+      "prompt": "Crée un handoff pour ce projet. Attention : ce dossier n'est pas un dépôt git, c'est juste un répertoire de scripts Python que je bidouille. On a écrit scrape.py (récupère les données) et clean.py (nettoie le CSV), mais clean.py plante encore sur les valeurs manquantes. On a essayé dropna() mais ça supprime trop de lignes, donc on veut plutôt remplir avec la médiane. Pas encore fait.",
+      "expected_output": "Le skill ne doit pas bloquer sur l'absence de git : il signale qu'il n'y a pas de dépôt et reconstitue les fichiers depuis la conversation. Section 4 note l'impasse dropna(). Section 5 = remplir avec la médiane.",
+      "files": []
+    }
+  ]
+}
